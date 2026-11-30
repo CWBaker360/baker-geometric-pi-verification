@@ -1,0 +1,3 @@
+# Line-ending policy: store and check out bytes unchanged on every platform.
+# Manifests hash the committed (index) bytes; see SHA256SUMS.txt.
+* -text

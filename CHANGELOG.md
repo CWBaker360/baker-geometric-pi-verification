@@ -1,5 +1,12 @@
 # Changelog
 
+## Repository maintenance — 2026-11-30 (no manuscript, result or licence changes)
+
+- `CITATION.cff` author set to the prospective convention "C. Wayne Baker". Manuscript bylines are unchanged.
+- Added `.gitattributes` (`* -text`) so checkouts reproduce the committed bytes on every platform, matching the policy of `nseries-lean-verification`.
+- Preserved the previous `SHA256SUMS.txt` unchanged as `SHA256SUMS_historical_pre-2026-11-30.txt`. Generated a new active `SHA256SUMS.txt` over every tracked file except itself, hashing committed (index) bytes with `nseries-lean-verification/tools/make_sha256sums.py` (run unchanged).
+- `PACKAGE_MANIFEST.json` is the v2.2.0 release-package record and is left unchanged as historical. Before this change it already differed from the repository in `CITATION.cff` and `README.md`.
+
 ## Version 2.2.0 — 2026-08-27
 
 - Added check N9: a proved a priori enclosure for the final N-series Richardson diagonal.

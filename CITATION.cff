@@ -4,7 +4,7 @@ title: "Cross-Domain Numerical Consistency Checks for Baker's Geometric Constant
 type: article
 authors:
   - family-names: Baker
-    given-names: Wayne
+    given-names: "C. Wayne"
 date-released: 2026-08-27
 version: "2.2.0"
 repository-code: "https://github.com/CWBaker360/baker-geometric-pi-verification"
