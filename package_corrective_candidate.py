@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a candidate ZIP from tracked working-tree files only, after validation.
+"""Build the v2.3.0 corrective release ZIP from tracked working-tree files only, after validation.
 Does not stage, commit, push, or publish. Run from the repository root.
 """
 import hashlib
@@ -11,7 +11,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 MANIFEST = "PACKAGE_MANIFEST.json"
 SUMS = "SHA256SUMS.txt"
-ARCHIVE = ROOT / "Repo8_v2.3.0-rc.1.zip"
+ARCHIVE = ROOT / "Repo8_v2.3.0.zip"
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -47,10 +47,12 @@ def main():
         raise RuntimeError("Missing candidate report")
     manifest = {
         "package": "baker-geometric-pi-verification",
-        "version": "2.3.0-rc.1",
-        "status": "candidate, not published",
+        "version": "2.3.0",
+        "status": "corrective release artifact",
         "repository": "https://github.com/CWBaker360/baker-geometric-pi-verification",
         "licenses": {"code": "MIT", "paper_and_documentation": "CC-BY-4.0"},
+        "reviewed_candidate_commit": "2279b065c81c7e533596789f2648191f802b244e",
+        "reviewed_candidate_sha256": "02e9764423fb03b2ac9dd1030f05d4a4f751ca1ef5e5e97dee7e03096188f7ff",
         "base_commit": subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
         "notes": ["Tracked working-tree bytes only; base_commit is the pre-packaging parent, not the subsequent artifact commit. Manifest excludes itself and SHA256SUMS.txt.",
                   "SHA256SUMS.txt excludes itself. PDF rendering and dependency review remain separate."],
@@ -69,7 +71,7 @@ def main():
         for p,b in data.items():
             if digest(z.read(p)) != digest(b):
                 raise RuntimeError("ZIP content mismatch: "+p)
-    print(f"PASS: {len(data)} candidate files; {len(data)-1} SHA256 entries")
+    print(f"PASS: {len(data)} release files; {len(data)-1} SHA256 entries")
     print(f"ZIP: {ARCHIVE}")
     print(f"SHA256: {digest(ARCHIVE.read_bytes())}")
 
