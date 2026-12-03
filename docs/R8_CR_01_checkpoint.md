@@ -20,3 +20,10 @@ The v2.2.0 N9 implementation incorrectly used the maximum local chord-root brack
 
 ## Outstanding
 Independent certificate provenance and code comparison, adverse-case tests, manuscript and output rebuild, full release manifests, downstream audit, and independent review. Do not publish or tag as a completed release on the strength of this checkpoint alone.
+
+## Strengthened regression checkpoint
+Author Windows execution at d896cb1df9fd682498f94faf5a6e5b673f88c471: five test groups PASS in 1.876 s; 16/16 normal parameter combinations (80,120,160,200 dps; 3,5,8,11 levels), eight corrupted outputs rejected, six nonfinite outputs rejected; full default suite 9/9 PASS. Numerical acceptance budget 10^(-90) at 120 dps is a policy threshold, not a rounding theorem. Reported SHA-256 values (not independently checked against bytes):
+- manifest: bad4c3f076d127d127728b6d3f20aa3a55de18a57da2607e3659b6e14c221fe9
+- output: 1f95e159c9b36d5d21dfc756d13873bcc5544371cba4429f11b35f0c32394d20
+- CSV: 63ff9efb93bab0699cbc2802fc747b58dd67b8017f51651ef01e6fcad46e5ee5
+- summary: b030d81b74a8b1e458018d59d8c65cb5ca8e00ec47ec9e8d1393eb941c87d10b
