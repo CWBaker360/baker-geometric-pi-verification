@@ -5,7 +5,7 @@ type: article
 authors:
   - family-names: Baker
     given-names: "C. Wayne"
-version: "2.3.0-rc.1"
+version: "2.3.0"
 repository-code: "https://github.com/CWBaker360/baker-geometric-pi-verification"
 url: "https://github.com/CWBaker360/baker-geometric-pi-verification"
 abstract: >-
@@ -13,7 +13,7 @@ abstract: >-
   constructed geometric constant pi_g. The oracle-free construction uses a
   certified cubic branch and a scale-3 Richardson table. Nine bounded or
   directly residualized cross-domain consistency checks pass at 120 decimal
-  digits. The first eight checks are numerical corroboration. N9 certifies the ideal finite approximant and stored binary value using exact rational arithmetic. Neither finite value is asserted to equal pi. This is an unreleased corrective candidate.
+  digits. The first eight checks are numerical corroboration. N9 certifies the ideal finite approximant and stored binary value using exact rational arithmetic. Neither finite value is asserted to equal pi. This release corrects the v2.2.0 N9 enclosure.
 keywords:
   - geometric pi
   - pi_g
