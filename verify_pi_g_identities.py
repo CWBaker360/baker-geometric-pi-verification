@@ -340,7 +340,11 @@ def check_richardson_enclosure(construction: PiGConstructionResult) -> CheckResu
     enclosure = truncation + numerical
     residual_lo, residual_hi = p-actual, q-actual
     residual_upper = max(abs(residual_lo), abs(residual_hi))
-    passed = residual_upper <= enclosure
+    # Independent accuracy policy, not a derived roundoff theorem.
+    # Reject a numerically inaccurate construction even if its enlarged
+    # a posteriori enclosure still contains the residual.
+    numerical_budget = Q(1, 10**max(1, construction.work_dps - 30))
+    passed = residual_upper <= enclosure and numerical <= numerical_budget
     # Default regression is independent of the conservative Taylor bound.
     if n == 11 and construction.work_dps >= 120:
         passed = passed and Q(2624, 10**84) < residual_lo <= residual_hi < Q(2625, 10**84)
@@ -363,6 +367,7 @@ def check_richardson_enclosure(construction: PiGConstructionResult) -> CheckResu
             f"ideal signed residual=[{outward(ideal_lo, places)}, {outward(ideal_hi, places, True)}]; "
             f"stored signed residual=[{outward(residual_lo, places)}, {outward(residual_hi, places, True)}]; "
             f"numerical error upper={outward(numerical, places, True)}; "
+            f"numerical acceptance budget={outward(numerical_budget, places, True)}; "
             f"Taylor error upper={outward(truncation, places, True)}; "
             f"total error upper={outward(enclosure, places, True)}; "
             "PASS computed with exact rationals; decimal endpoints rounded outward"
