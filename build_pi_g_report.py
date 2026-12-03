@@ -472,9 +472,9 @@ The stored binary value $\widehat A$ is converted exactly to a rational via its 
 E_{{\rm num}}=\max(|\widehat A-a|,|\widehat A-b|),
 \qquad |\pi-\widehat A|\le E_{{\rm Taylor}}+E_{{\rm num}}.
 \]
-The independent signed residual intervals are $[p-b,q-a]$ for the ideal value and $[p-\widehat A,q-\widehat A]$ for the stored value. All acceptance decisions use exact fractions. N9 additionally requires $E_{{\rm num}}\le10^{{-\max(1,d-30)}}$ at $d$ working decimal digits; this is an accuracy policy, not a theorem about floating-point rounding.
+The independent signed residual intervals are $[p-b,q-a]$ for the ideal value and $[p-\widehat A,q-\widehat A]$ for the stored value. All acceptance decisions use exact fractions. N9 passes only if $[p-b,q-a]\subseteq[-E_{{\rm Taylor}},E_{{\rm Taylor}}]$ and $E_{{\rm num}}\le\tau$, where $\tau=10^{{-\max(1,d-30)}}$ at $d$ working decimal digits. The latter is equivalent to $\widehat A\in[b-\tau,a+\tau]$, a conservative requirement for every point in $[a,b]$. This is an accuracy policy, not a floating-point rounding theorem. The combined residual bound follows by the triangle inequality and is not an acceptance threshold.
 
-At the default 11 levels and 120 decimal digits, the ideal residual lies between $2.624604694196065178\times10^{{-81}}$ and $2.624604694196065179\times10^{{-81}}$. The stored residual lies between $2.624604694196050533\times10^{{-81}}$ and $2.624604694196050534\times10^{{-81}}$. The total bound is at most $3.374903894074854720\times10^{{-81}}$. These figures describe the tested default run, not arbitrary precision settings. Residual magnitude alone is not a correctly rounded decimal digit count. Numeric table fields are display approximations; the N9 log contains outward-rounded endpoints.
+At the default 11 levels and 120 decimal digits, the ideal residual lies between $2.624604694196065178\times10^{{-81}}$ and $2.624604694196065179\times10^{{-81}}$. The stored residual lies between $2.624604694196050533\times10^{{-81}}$ and $2.624604694196050534\times10^{{-81}}$. The implied total error bound is at most $3.374903894074854720\times10^{{-81}}$. These figures describe the tested default run, not arbitrary precision settings. Residual magnitude alone is not a correctly rounded decimal digit count. Numeric table fields are display approximations; the N9 log contains outward-rounded endpoints.
 
 Exact cubic root selection is not a claim of classical compass-and-straightedge constructibility. The first refined chord satisfies the irreducible cubic $8c_1^3-6c_1+1=0$.
 
@@ -497,6 +497,8 @@ ID & Check & Observed metric & Status \\
 {table_rows}
 \bottomrule
 \end{{longtable}}
+
+The acceptance column is a metric-specific test threshold, not a count of verified digits. W4 and S5 require zero interval violation; the finite Wallis interval at $N=100000$ has width of order $10^{{-5}}$ in $\pi$, and the Robbins log interval at $n=10000$ has width $1/(120000\cdot120001)$, corresponding to order $10^{{-10}}$ in $\pi$. H6, E7 and R8 use residual tolerances of $10^{{-65}}$, not exact rational enclosures. N9 reports the numerical error upper bound against the policy budget; ideal Taylor containment is a separate exact predicate.
 
 All nine declared checks passed:
 \[
