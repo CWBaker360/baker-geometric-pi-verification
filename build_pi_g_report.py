@@ -88,11 +88,22 @@ def build_polygon_rows(level_count: int, work_dps: int) -> str:
     return "\n".join(rows)
 
 
+def wrap_output(text: str) -> str:
+    """Display-only wrapping; continuation lines start with '| '."""
+    lines = []
+    for line in text.rstrip("\n").split("\n"):
+        lines.append(line[:100])
+        lines.extend("| " + line[i:i+98] for i in range(100, len(line), 98))
+    return "\n".join(lines)
+
+
 def embedded_listing(path: Path, style: str, caption: str) -> str:
     """Return a self-contained listings block with the file text embedded."""
     text = path.read_text(encoding="utf-8")
     if r"\end{lstlisting}" in text:
         raise ValueError(f"Cannot embed {path}: contains " + r"\end{lstlisting}")
+    if style == "outputstyle":
+        text = wrap_output(text)
     return (
         rf"\begin{{lstlisting}}[style={style},caption={{{caption}}}]"
         + "\n"
@@ -128,7 +139,7 @@ def make_tex(manifest: dict, results: list[dict[str, str]]) -> str:
     output_listing = embedded_listing(
         ROOT / "output" / "pi_g_verification_output.txt",
         "outputstyle",
-        "Canonical verification output",
+        "Canonical verification output (display-wrapped; continuation lines begin with a vertical bar)",
     )
 
     pi_g = manifest["pi_g_decimal"]
