@@ -9,7 +9,7 @@
   },
   "reviewed_candidate_commit": "2279b065c81c7e533596789f2648191f802b244e",
   "reviewed_candidate_sha256": "02e9764423fb03b2ac9dd1030f05d4a4f751ca1ef5e5e97dee7e03096188f7ff",
-  "base_commit": "4080f36afc7e65b14245d46deb919f5015fbb52e",
+  "base_commit": "e74f766a842f5ee2343a3f04f2f1f2ac0657aa38",
   "notes": [
     "Tracked working-tree bytes only; base_commit is the pre-packaging parent, not the subsequent artifact commit. Manifest excludes itself and SHA256SUMS.txt.",
     "SHA256SUMS.txt excludes itself. PDF rendering and dependency review remain separate."
@@ -72,8 +72,8 @@
     },
     {
       "path": "build_pi_g_report.py",
-      "bytes": 23560,
-      "sha256": "69f1fbf28d1047d94a3ddfbda160afb88d12fb6a5dab2f9b7c3dfd2b34cdcd6a"
+      "bytes": 23994,
+      "sha256": "98bfb2bd2a612df0e4db9bb3846cd3799656a71ffd6db19d07f7dc8e00a297d9"
     },
     {
       "path": "docs/R8_CR_01_checkpoint.md",
@@ -137,8 +137,8 @@
     },
     {
       "path": "package_corrective_candidate.py",
-      "bytes": 4256,
-      "sha256": "3876b2066f6d51a7614e7d402d765b155aa8e9902a2cfe20a8bbaeda1725e25f"
+      "bytes": 4429,
+      "sha256": "3c1752523926b9feff437f1b630a39db3eb56f049c63456a33db4543a5d8c38f"
     },
     {
       "path": "paper/README.md",
@@ -147,13 +147,13 @@
     },
     {
       "path": "paper/pi_g_verification_report.pdf",
-      "bytes": 639447,
-      "sha256": "f3bd0702f03aadd034a2e979bafa036104d4c9815659d42a29f084a7c6ed00b1"
+      "bytes": 642394,
+      "sha256": "c4000298443b62f6b743f06df937a42de4c5301b1f4dd5408a46703d66e8b26a"
     },
     {
       "path": "paper/pi_g_verification_report.tex",
-      "bytes": 62493,
-      "sha256": "ca3ec5bc1517a8ef4a0be611fe6050cbeedca42e19ff55a42c51e833b67cdd15"
+      "bytes": 62649,
+      "sha256": "093327016b5e04b41198cd5a8e0f011a3b05b6018b3fc393442dd15658338d23"
     },
     {
       "path": "pi_g_construction.py",
