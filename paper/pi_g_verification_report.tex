@@ -236,12 +236,12 @@ ID & Method & Acceptance bound \\
 G1 & finite quadrature, analytic two-sided tail bound, repeat-precision stability check & \texttt{3.09235401e-75} \\
 B2 & central-binomial zeta(2) series with geometric ratio tail bound & \texttt{7.54477984e-76} \\
 L3 & Euler-transformed alternating series with explicit ratio tail bound & \texttt{3.38123188e-71} \\
-W4 & standard two-sided finite Wallis enclosure & \texttt{1.0e-105} \\
-S5 & exact log-factorial sum tested inside Robbins' two-sided bounds & \texttt{1.0e-105} \\
+W4 & standard two-sided finite Wallis enclosure & \texttt{0} \\
+S5 & exact log-factorial sum tested inside Robbins' two-sided bounds & \texttt{0} \\
 H6 & direct residual gamma(1/2)\textasciicircum{}2 - pi\_g & \texttt{1.0e-65} \\
 E7 & direct complex residual exp(i*pi\_g)+1 & \texttt{1.0e-65} \\
 R8 & direct normalized residual at three rational arguments & \texttt{1.0e-65} \\
-N9 & exact rational cubic intervals, signed weights, Taylor bound and Machin comparison & \texttt{3.37490389e-81} \\
+N9 & exact rational cubic intervals, signed weights, Taylor bound and Machin comparison & \texttt{1.0e-90} \\
 \bottomrule
 \end{longtable}
 
@@ -345,9 +345,9 @@ The stored binary value $\widehat A$ is converted exactly to a rational via its 
 E_{\rm num}=\max(|\widehat A-a|,|\widehat A-b|),
 \qquad |\pi-\widehat A|\le E_{\rm Taylor}+E_{\rm num}.
 \]
-The independent signed residual intervals are $[p-b,q-a]$ for the ideal value and $[p-\widehat A,q-\widehat A]$ for the stored value. All acceptance decisions use exact fractions. N9 additionally requires $E_{\rm num}\le10^{-\max(1,d-30)}$ at $d$ working decimal digits; this is an accuracy policy, not a theorem about floating-point rounding.
+The independent signed residual intervals are $[p-b,q-a]$ for the ideal value and $[p-\widehat A,q-\widehat A]$ for the stored value. All acceptance decisions use exact fractions. N9 passes only if $[p-b,q-a]\subseteq[-E_{\rm Taylor},E_{\rm Taylor}]$ and $E_{\rm num}\le\tau$, where $\tau=10^{-\max(1,d-30)}$ at $d$ working decimal digits. The latter is equivalent to $\widehat A\in[b-\tau,a+\tau]$, a conservative requirement for every point in $[a,b]$. This is an accuracy policy, not a floating-point rounding theorem. The combined residual bound follows by the triangle inequality and is not an acceptance threshold.
 
-At the default 11 levels and 120 decimal digits, the ideal residual lies between $2.624604694196065178\times10^{-81}$ and $2.624604694196065179\times10^{-81}$. The stored residual lies between $2.624604694196050533\times10^{-81}$ and $2.624604694196050534\times10^{-81}$. The total bound is at most $3.374903894074854720\times10^{-81}$. These figures describe the tested default run, not arbitrary precision settings. Residual magnitude alone is not a correctly rounded decimal digit count. Numeric table fields are display approximations; the N9 log contains outward-rounded endpoints.
+At the default 11 levels and 120 decimal digits, the ideal residual lies between $2.624604694196065178\times10^{-81}$ and $2.624604694196065179\times10^{-81}$. The stored residual lies between $2.624604694196050533\times10^{-81}$ and $2.624604694196050534\times10^{-81}$. The implied total error bound is at most $3.374903894074854720\times10^{-81}$. These figures describe the tested default run, not arbitrary precision settings. Residual magnitude alone is not a correctly rounded decimal digit count. Numeric table fields are display approximations; the N9 log contains outward-rounded endpoints.
 
 Exact cubic root selection is not a claim of classical compass-and-straightedge constructibility. The first refined chord satisfies the irreducible cubic $8c_1^3-6c_1+1=0$.
 
@@ -375,9 +375,11 @@ S5 & Robbins-Stirling bounds & \texttt{0} & PASS \\
 H6 & Gamma at one half & \texttt{2.62460469e-81} & PASS \\
 E7 & Euler identity & \texttt{2.62460469e-81} & PASS \\
 R8 & Euler reflection formula & \texttt{4.94323317e-82} & PASS \\
-N9 & Richardson tableau exact-rational enclosure & \texttt{2.62460469e-81} & PASS \\
+N9 & Richardson tableau exact-rational enclosure & \texttt{1.4645197e-95} & PASS \\
 \bottomrule
 \end{longtable}
+
+The acceptance column is a metric-specific test threshold, not a count of verified digits. W4 and S5 require zero interval violation; the finite Wallis interval at $N=100000$ has width of order $10^{-5}$ in $\pi$, and the Robbins log interval at $n=10000$ has width $1/(120000\cdot120001)$, corresponding to order $10^{-10}$ in $\pi$. H6, E7 and R8 use residual tolerances of $10^{-65}$, not exact rational enclosures. N9 reports the numerical error upper bound against the policy budget; ideal Taylor containment is a separate exact predicate.
 
 All nine declared checks passed:
 \[
@@ -871,8 +873,6 @@ def check_wallis(pi_g: mp.mpf) -> CheckResult:
     lower_gap = target - lower
     upper_gap = upper - target
     violation = max(mp.mpf(0), -lower_gap, -upper_gap)
-    roundoff = mp.power(10, -(mp.dps - 15))
-
     return CheckResult(
         identifier="W4",
         name="Wallis product",
@@ -880,7 +880,7 @@ def check_wallis(pi_g: mp.mpf) -> CheckResult:
         method="standard two-sided finite Wallis enclosure",
         observed_metric_name="interval violation",
         observed_metric=violation,
-        acceptance_bound=roundoff,
+        acceptance_bound=mp.mpf(0),
         passed=(lower_gap >= 0 and upper_gap >= 0),
         details=(
             f"terms={terms}; enclosure width={sci(upper-lower)}; "
@@ -910,8 +910,6 @@ def check_stirling_robbins(pi_g: mp.mpf) -> CheckResult:
             worst_n = n
 
     maximum_violation = max(violations)
-    roundoff = mp.power(10, -(mp.dps - 15))
-
     return CheckResult(
         identifier="S5",
         name="Robbins-Stirling bounds",
@@ -919,7 +917,7 @@ def check_stirling_robbins(pi_g: mp.mpf) -> CheckResult:
         method="exact log-factorial sum tested inside Robbins' two-sided bounds",
         observed_metric_name="maximum bound violation",
         observed_metric=maximum_violation,
-        acceptance_bound=roundoff,
+        acceptance_bound=mp.mpf(0),
         passed=maximum_violation == 0,
         details=(
             f"n={list(test_values)}; smallest positive log-margin={sci(minimum_margin)} "
@@ -1017,11 +1015,9 @@ def check_richardson_enclosure(construction: PiGConstructionResult) -> CheckResu
     # Reject a numerically inaccurate construction even if its enlarged
     # a posteriori enclosure still contains the residual.
     numerical_budget = Q(1, 10**max(1, construction.work_dps - 30))
-    passed = residual_upper <= enclosure and numerical <= numerical_budget
-    # Default regression is independent of the conservative Taylor bound.
-    if n == 11 and construction.work_dps >= 120:
-        passed = passed and Q(2624, 10**84) < residual_lo <= residual_hi < Q(2625, 10**84)
-        passed = passed and Q(2624, 10**84) < ideal_lo <= ideal_hi < Q(2625, 10**84)
+    ideal_pass = -truncation <= ideal_lo <= ideal_hi <= truncation
+    numerical_pass = numerical <= numerical_budget
+    passed = ideal_pass and numerical_pass
     places = max(100, construction.work_dps)
     # Decimal fields in CheckResult are display-only; exact decisions above.
     def display(x):
@@ -1031,9 +1027,9 @@ def check_richardson_enclosure(construction: PiGConstructionResult) -> CheckResu
         name="Richardson tableau exact-rational enclosure",
         domain="Asymptotic analysis / numerical linear algebra",
         method="exact rational cubic intervals, signed weights, Taylor bound and Machin comparison",
-        observed_metric_name="upper bound on absolute stored-value residual (display approximation)",
-        observed_metric=display(residual_upper),
-        acceptance_bound=display(enclosure),
+        observed_metric_name="upper bound on absolute numerical error (display approximation)",
+        observed_metric=display(numerical),
+        acceptance_bound=display(numerical_budget),
         passed=passed,
         details=(
             f"grid_bits={bits}; cancelled degrees=1..{n-1}; "
@@ -1042,7 +1038,8 @@ def check_richardson_enclosure(construction: PiGConstructionResult) -> CheckResu
             f"numerical error upper={outward(numerical, places, True)}; "
             f"numerical acceptance budget={outward(numerical_budget, places, True)}; "
             f"Taylor error upper={outward(truncation, places, True)}; "
-            f"total error upper={outward(enclosure, places, True)}; "
+            f"implied total error upper={outward(enclosure, places, True)}; "
+            f"ideal Taylor containment={ideal_pass}; numerical budget pass={numerical_pass}; "
             "PASS computed with exact rationals; decimal endpoints rounded outward"
         ),
     )
@@ -1238,6 +1235,8 @@ def main() -> None:
         "sha256": {
             "pi_g_construction.py": sha256_file(construction_script),
             "verify_pi_g_identities.py": sha256_file(verification_script),
+            "n9_rational_certificate.py": sha256_file(script_dir / "n9_rational_certificate.py"),
+            "test_n9_rational_certificate.py": sha256_file(script_dir / "test_n9_rational_certificate.py"),
             "pi_g_verification_results.csv": sha256_file(csv_path),
             "pi_g_verification_output.txt": sha256_file(output_path),
             "pi_g_verification_summary.txt": sha256_file(summary_path),
@@ -1399,6 +1398,38 @@ class N9Regression(unittest.TestCase):
                         with self.assertRaises(ArithmeticError):
                             check_richardson_enclosure(replace(c, value=value))
 
+    def test_budget_boundary(self):
+        for d in (80, 120):
+            with mp.workdps(d):
+                c = compute_pi_g(level_count=11, work_dps=d)
+                tau = mp.mpf(10)**(-(d-30))
+                for sign in (-1, 1):
+                    for factor, expected in (("0.999", True), ("1.001", False)):
+                        wrong = replace(c, value=c.value + sign*mp.mpf(factor)*tau)
+                        with self.subTest(dps=d, sign=sign, factor=factor):
+                            self.assertEqual(check_richardson_enclosure(wrong).passed, expected)
+
+    def test_ideal_containment_rejects(self):
+        from unittest.mock import patch
+        with mp.workdps(120):
+            c = compute_pi_g(level_count=11, work_dps=120)
+            (a,b),(p,q),_ = certificate(11, 524)
+            # A deliberately shifted reference makes the independent ideal
+            # containment fail without altering the numerical budget check.
+            shift = Q(1, 10**79)
+            with patch("n9_rational_certificate.certificate",
+                       return_value=((a,b),(p+shift,q+shift),(p+shift-b,q+shift-a))):
+                self.assertFalse(check_richardson_enclosure(c).passed)
+
+    def test_default_residual_window(self):
+        with mp.workdps(120):
+            c = compute_pi_g(level_count=11, work_dps=120)
+            (a,b),(p,q),(lo,hi) = certificate(11,524)
+            sign, mantissa, exponent, _ = c.value._mpf_
+            actual = Q((-1)**sign * int(mantissa)) * Q(2)**int(exponent)
+            for lower, upper in ((lo,hi),(p-actual,q-actual)):
+                self.assertTrue(Q(2624,10**84) < lower <= upper < Q(2625,10**84))
+
     def test_exact_root_brackets(self):
         for c in (Q(1,2), Q(1,3), Q(1,1000)):
             lo, hi = root_bracket(c, 80)
@@ -1451,10 +1482,10 @@ B2 Basel identity: observed=7.51408052627265554783788e-76; bound=7.5447798429920
 L3 Gregory-Leibniz identity: observed=3.37397562623067428997941e-71; bound=3.38123188466223775250077e-71; status=PASS
     method: Euler-transformed alternating series with explicit ratio tail bound
     details: transformed terms=230; explicit tail<=3.38123188466223775e-71
-W4 Wallis product: observed=0; bound=1.0e-105; status=PASS
+W4 Wallis product: observed=0; bound=0; status=PASS
     method: standard two-sided finite Wallis enclosure
     details: terms=100000; enclosure width=7.85396199914311595e-6; lower gap=3.92696627342962505e-6; upper gap=3.9269957257134909e-6
-S5 Robbins-Stirling bounds: observed=0; bound=1.0e-105; status=PASS
+S5 Robbins-Stirling bounds: observed=0; bound=0; status=PASS
     method: exact log-factorial sum tested inside Robbins' two-sided bounds
     details: n=[10, 100, 1000, 10000]; smallest positive log-margin=2.7777777698412699e-15 at n=10000
 H6 Gamma at one half: observed=2.62460469419605053323428e-81; bound=1.0e-65; status=PASS
@@ -1466,9 +1497,9 @@ E7 Euler identity: observed=2.62460469419605053323428e-81; bound=1.0e-65; status
 R8 Euler reflection formula: observed=4.94323317499131269913202e-82; bound=1.0e-65; status=PASS
     method: direct normalized residual at three rational arguments
     details: z in {1/3, 2/5, 1/7}; worst z=0.4
-N9 Richardson tableau exact-rational enclosure: observed=2.62460469419605053323428e-81; bound=3.37490389407485471981997e-81; status=PASS
+N9 Richardson tableau exact-rational enclosure: observed=1.46451970368053438087186e-95; bound=1.0e-90; status=PASS
     method: exact rational cubic intervals, signed weights, Taylor bound and Machin comparison
-    details: grid_bits=524; cancelled degrees=1..10; ideal signed residual=[0.000000000000000000000000000000000000000000000000000000000000000000000000000000002624604694196065178431318040791304187428, 0.000000000000000000000000000000000000000000000000000000000000000000000000000000002624604694196065178431318040791304187429]; stored signed residual=[0.000000000000000000000000000000000000000000000000000000000000000000000000000000002624604694196050533234281235447495468802, 0.000000000000000000000000000000000000000000000000000000000000000000000000000000002624604694196050533234281235447495468803]; numerical error upper=0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014645197036805343808718626; numerical acceptance budget=0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000; Taylor error upper=0.000000000000000000000000000000000000000000000000000000000000000000000000000000003374903894074840074622934277711816197689; total error upper=0.000000000000000000000000000000000000000000000000000000000000000000000000000000003374903894074854719819971083055624916314; PASS computed with exact rationals; decimal endpoints rounded outward
+    details: grid_bits=524; cancelled degrees=1..10; ideal signed residual=[0.000000000000000000000000000000000000000000000000000000000000000000000000000000002624604694196065178431318040791304187428, 0.000000000000000000000000000000000000000000000000000000000000000000000000000000002624604694196065178431318040791304187429]; stored signed residual=[0.000000000000000000000000000000000000000000000000000000000000000000000000000000002624604694196050533234281235447495468802, 0.000000000000000000000000000000000000000000000000000000000000000000000000000000002624604694196050533234281235447495468803]; numerical error upper=0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014645197036805343808718626; numerical acceptance budget=0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000; Taylor error upper=0.000000000000000000000000000000000000000000000000000000000000000000000000000000003374903894074840074622934277711816197689; implied total error upper=0.000000000000000000000000000000000000000000000000000000000000000000000000000000003374903894074854719819971083055624916314; ideal Taylor containment=True; numerical budget pass=True; PASS computed with exact rationals; decimal endpoints rounded outward
 
 checks passed: 9/9
 overall_verdict: PI_G_CROSS_DOMAIN_CONSISTENCY_CHECKS_PASS

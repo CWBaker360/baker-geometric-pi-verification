@@ -7,9 +7,9 @@
     "code": "MIT",
     "paper_and_documentation": "CC-BY-4.0"
   },
-  "base_commit": "a7ae4916da94ac148176cc1fa4210570e0c57cf3",
+  "base_commit": "047517db635bc64557e4c157b5b49eeeeceed927",
   "notes": [
-    "Tracked working-tree bytes only; manifest excludes itself and SHA256SUMS.txt.",
+    "Tracked working-tree bytes only; base_commit is the pre-packaging parent, not the subsequent artifact commit. Manifest excludes itself and SHA256SUMS.txt.",
     "SHA256SUMS.txt excludes itself. PDF rendering and dependency review remain separate."
   ],
   "files": [
@@ -60,8 +60,8 @@
     },
     {
       "path": "REQUIREMENTS.txt",
-      "bytes": 374,
-      "sha256": "3906df431e9e12a18956bee08588f83b226980729532fbba45f12f1598a65eb2"
+      "bytes": 384,
+      "sha256": "b8d93a74b37e13bc200e615d319b399258d6d40ea053a1ca749b21524d4dec16"
     },
     {
       "path": "SHA256SUMS_historical_pre-2026-11-30.txt",
@@ -70,8 +70,8 @@
     },
     {
       "path": "build_pi_g_report.py",
-      "bytes": 22725,
-      "sha256": "fdba5e5ff75b4336c9fe4da464f26b7c57e24347d8c3bc79edf5297daca95e35"
+      "bytes": 23572,
+      "sha256": "9b479eb18694b58f0904192445725e3c8d8861af883cefe2772d784c1388aad6"
     },
     {
       "path": "docs/R8_CR_01_checkpoint.md",
@@ -110,18 +110,18 @@
     },
     {
       "path": "output/pi_g_verification_manifest.json",
-      "bytes": 7450,
-      "sha256": "bad4c3f076d127d127728b6d3f20aa3a55de18a57da2607e3659b6e14c221fe9"
+      "bytes": 7669,
+      "sha256": "ff6be966edbdb1a51de798368f0b135a0fa2621b23540b714e560ff2ee7d364a"
     },
     {
       "path": "output/pi_g_verification_output.txt",
-      "bytes": 4761,
-      "sha256": "1f95e159c9b36d5d21dfc756d13873bcc5544371cba4429f11b35f0c32394d20"
+      "bytes": 4792,
+      "sha256": "6adda03204f3dc4ffdcad2202523e8ef737f3aab062d200cc3aca095613f30ee"
     },
     {
       "path": "output/pi_g_verification_results.csv",
-      "bytes": 3682,
-      "sha256": "63ff9efb93bab0699cbc2802fc747b58dd67b8017f51651ef01e6fcad46e5ee5"
+      "bytes": 3701,
+      "sha256": "e4934b7589bd3d4b8dfb392a8d158ee3a76629280ae02591270b9342b7aa483b"
     },
     {
       "path": "output/pi_g_verification_summary.txt",
@@ -130,8 +130,8 @@
     },
     {
       "path": "package_corrective_candidate.py",
-      "bytes": 3984,
-      "sha256": "c78475f35217945d052d7e1afd0f7377081acad6168bee7d228f5018cd5f83b8"
+      "bytes": 4061,
+      "sha256": "b04d8b6efb8f86c52efa5f8935d3326788fdfa0cdf1a54674fee54eaf5779829"
     },
     {
       "path": "paper/README.md",
@@ -140,13 +140,13 @@
     },
     {
       "path": "paper/pi_g_verification_report.pdf",
-      "bytes": 632684,
-      "sha256": "a9cab50b62eac032f4849838f5e3d2d1b0504c11b608dd7e9ff94ad90535ddd2"
+      "bytes": 639789,
+      "sha256": "273c808d9552c0a5271222f6888e99241709a86e38662ca7efd59a1944e77628"
     },
     {
       "path": "paper/pi_g_verification_report.tex",
-      "bytes": 59957,
-      "sha256": "9a50756984fc593c9c9966c817f6a54391c13a6f63c563fd538184adb98ca989"
+      "bytes": 62505,
+      "sha256": "c96d0e37c916ec5bcf7bf3bbfd73b330fca0b568992857ca570c531dc8f174f4"
     },
     {
       "path": "pi_g_construction.py",
@@ -160,13 +160,13 @@
     },
     {
       "path": "test_n9_rational_certificate.py",
-      "bytes": 2526,
-      "sha256": "3931d3cc1d3a21895c9366f94886c4ed702f716d170aa86eec3c13e76c882605"
+      "bytes": 4193,
+      "sha256": "00c779564c87b9b0d20449c9141ac95b63888b3df45c728d4021a81793013308"
     },
     {
       "path": "verify_pi_g_identities.py",
-      "bytes": 21932,
-      "sha256": "30520558cddf7caf79cb8da65a22ce594dc4c56325b7621bfc1d4944eee68f10"
+      "bytes": 21936,
+      "sha256": "f31d717132844e8fb1ebd9876f3b1247def1f67a5a0e238aefdcafd220ec1e50"
     }
   ]
 }
