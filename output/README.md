@@ -7,4 +7,4 @@ python verify_pi_g_identities.py --output-dir output
 ```
 
 The canonical output text is byte-for-byte identical to the output listing
-embedded in the Version 2.3.0 corrective candidate report after regeneration.
+embedded in the Version 2.3.0 corrective release report.
