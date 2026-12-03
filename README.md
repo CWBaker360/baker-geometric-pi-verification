@@ -10,6 +10,14 @@ suite, numerical ledgers, and report builder for:
 
 > **Cross-Domain Numerical Consistency Checks for Baker's Geometric Constant pi_g**
 
+## v2.3.0 corrective branch — candidate, not released
+
+The December 2, 2026 independent review reproduced all nine v2.2.0 numerical checks but identified an unsupported N9 numerical enclosure: a maximum chord-root bracket width was used without cumulative propagation or polygon scaling, and a heuristic floating-point reserve was included. Numerical reproducibility is not proof of that enclosure.
+
+The corrective branch adds `n9_rational_certificate.py` and replaces the N9 acceptance calculation with exact rational endpoint propagation, exact signed interpolation weights, a Taylor truncation bound and an independent Machin comparison of the stored binary output. Run the standalone certificate and then the full suite. The first eight checks remain numerical corroboration, not fully certified interval implementations. Numeric summary fields are display approximations; the N9 details contain outward-rounded certificate endpoints.
+
+The original v2.2.0 report, archived outputs and Zenodo deposit are historical evidence, not corrected v2.3.0 deliverables. Rebuild and review all documentation and output artifacts before release. Independent archive authentication, regression testing, dependency audit, full manifests and author acceptance remain open.
+
 ## Zenodo publication
 
 DOI: [10.5281/zenodo.22128084](https://doi.org/10.5281/zenodo.22128084)
