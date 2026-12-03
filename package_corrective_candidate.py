@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 import zipfile
+from build_pi_g_report import wrap_output
 
 ROOT = Path(__file__).resolve().parent
 MANIFEST = "PACKAGE_MANIFEST.json"
@@ -41,7 +42,10 @@ def main():
     tex = normalized_text(data["paper/pi_g_verification_report.tex"])
     for name in ("pi_g_construction.py", "verify_pi_g_identities.py", "n9_rational_certificate.py",
                  "test_n9_rational_certificate.py", "output/pi_g_verification_output.txt"):
-        if normalized_text(data[name]).rstrip("\n") not in tex:
+        expected = normalized_text(data[name]).rstrip("\n")
+        if name == "output/pi_g_verification_output.txt":
+            expected = wrap_output(expected)
+        if expected not in tex:
             raise RuntimeError("Embedded listing mismatch: " + name)
     if "Version 2.3.0" not in tex or not data["paper/pi_g_verification_report.pdf"].startswith(b"%PDF-"):
         raise RuntimeError("Missing candidate report")
