@@ -52,7 +52,7 @@ def main():
         "repository": "https://github.com/CWBaker360/baker-geometric-pi-verification",
         "licenses": {"code": "MIT", "paper_and_documentation": "CC-BY-4.0"},
         "base_commit": subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
-        "notes": ["Tracked working-tree bytes only; manifest excludes itself and SHA256SUMS.txt.",
+        "notes": ["Tracked working-tree bytes only; base_commit is the pre-packaging parent, not the subsequent artifact commit. Manifest excludes itself and SHA256SUMS.txt.",
                   "SHA256SUMS.txt excludes itself. PDF rendering and dependency review remain separate."],
         "files": [{"path": p, "bytes": len(b), "sha256": digest(b)} for p,b in sorted(data.items())]
     }
