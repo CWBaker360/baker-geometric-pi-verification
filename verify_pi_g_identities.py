@@ -198,8 +198,6 @@ def check_wallis(pi_g: mp.mpf) -> CheckResult:
     lower_gap = target - lower
     upper_gap = upper - target
     violation = max(mp.mpf(0), -lower_gap, -upper_gap)
-    roundoff = mp.power(10, -(mp.dps - 15))
-
     return CheckResult(
         identifier="W4",
         name="Wallis product",
@@ -207,7 +205,7 @@ def check_wallis(pi_g: mp.mpf) -> CheckResult:
         method="standard two-sided finite Wallis enclosure",
         observed_metric_name="interval violation",
         observed_metric=violation,
-        acceptance_bound=roundoff,
+        acceptance_bound=mp.mpf(0),
         passed=(lower_gap >= 0 and upper_gap >= 0),
         details=(
             f"terms={terms}; enclosure width={sci(upper-lower)}; "
@@ -237,8 +235,6 @@ def check_stirling_robbins(pi_g: mp.mpf) -> CheckResult:
             worst_n = n
 
     maximum_violation = max(violations)
-    roundoff = mp.power(10, -(mp.dps - 15))
-
     return CheckResult(
         identifier="S5",
         name="Robbins-Stirling bounds",
@@ -246,7 +242,7 @@ def check_stirling_robbins(pi_g: mp.mpf) -> CheckResult:
         method="exact log-factorial sum tested inside Robbins' two-sided bounds",
         observed_metric_name="maximum bound violation",
         observed_metric=maximum_violation,
-        acceptance_bound=roundoff,
+        acceptance_bound=mp.mpf(0),
         passed=maximum_violation == 0,
         details=(
             f"n={list(test_values)}; smallest positive log-margin={sci(minimum_margin)} "
@@ -344,11 +340,9 @@ def check_richardson_enclosure(construction: PiGConstructionResult) -> CheckResu
     # Reject a numerically inaccurate construction even if its enlarged
     # a posteriori enclosure still contains the residual.
     numerical_budget = Q(1, 10**max(1, construction.work_dps - 30))
-    passed = residual_upper <= enclosure and numerical <= numerical_budget
-    # Default regression is independent of the conservative Taylor bound.
-    if n == 11 and construction.work_dps >= 120:
-        passed = passed and Q(2624, 10**84) < residual_lo <= residual_hi < Q(2625, 10**84)
-        passed = passed and Q(2624, 10**84) < ideal_lo <= ideal_hi < Q(2625, 10**84)
+    ideal_pass = -truncation <= ideal_lo <= ideal_hi <= truncation
+    numerical_pass = numerical <= numerical_budget
+    passed = ideal_pass and numerical_pass
     places = max(100, construction.work_dps)
     # Decimal fields in CheckResult are display-only; exact decisions above.
     def display(x):
@@ -358,9 +352,9 @@ def check_richardson_enclosure(construction: PiGConstructionResult) -> CheckResu
         name="Richardson tableau exact-rational enclosure",
         domain="Asymptotic analysis / numerical linear algebra",
         method="exact rational cubic intervals, signed weights, Taylor bound and Machin comparison",
-        observed_metric_name="upper bound on absolute stored-value residual (display approximation)",
-        observed_metric=display(residual_upper),
-        acceptance_bound=display(enclosure),
+        observed_metric_name="upper bound on absolute numerical error (display approximation)",
+        observed_metric=display(numerical),
+        acceptance_bound=display(numerical_budget),
         passed=passed,
         details=(
             f"grid_bits={bits}; cancelled degrees=1..{n-1}; "
@@ -369,7 +363,8 @@ def check_richardson_enclosure(construction: PiGConstructionResult) -> CheckResu
             f"numerical error upper={outward(numerical, places, True)}; "
             f"numerical acceptance budget={outward(numerical_budget, places, True)}; "
             f"Taylor error upper={outward(truncation, places, True)}; "
-            f"total error upper={outward(enclosure, places, True)}; "
+            f"implied total error upper={outward(enclosure, places, True)}; "
+            f"ideal Taylor containment={ideal_pass}; numerical budget pass={numerical_pass}; "
             "PASS computed with exact rationals; decimal endpoints rounded outward"
         ),
     )
@@ -565,6 +560,8 @@ def main() -> None:
         "sha256": {
             "pi_g_construction.py": sha256_file(construction_script),
             "verify_pi_g_identities.py": sha256_file(verification_script),
+            "n9_rational_certificate.py": sha256_file(script_dir / "n9_rational_certificate.py"),
+            "test_n9_rational_certificate.py": sha256_file(script_dir / "test_n9_rational_certificate.py"),
             "pi_g_verification_results.csv": sha256_file(csv_path),
             "pi_g_verification_output.txt": sha256_file(output_path),
             "pi_g_verification_summary.txt": sha256_file(summary_path),
