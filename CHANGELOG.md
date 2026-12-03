@@ -1,12 +1,12 @@
 # Changelog
 
-## Version 2.3.0 — corrective candidate (2026-12-03)
+## Version 2.3.0 — corrective release (2026-12-03)
 
 - Replace N9's unsupported numerical enclosure with exact rational cubic endpoint propagation, polygon scaling and signed Richardson weights.
 - Certify the ideal finite approximant and the actual stored binary output separately, using independent Machin bounds and an explicit Taylor remainder.
 - Add an independent numerical accuracy acceptance policy and normal/adverse regression tests. Author execution: 16/16 parameter cases, 5/5 test groups and 9/9 full checks passed.
 - Revise the report generator and document the distinction between finite approximants and the limiting constant.
-- Preserve the v2.2.0 release and DOI. Candidate remains subject to provenance, dependency and release audit.
+- Preserve the v2.2.0 release and DOI. Independent mathematical reassessment accepted checkpoint 2279b065c81c7e533596789f2648191f802b244e. Final release metadata and packaging are separate from the reviewed candidate; downstream citation reconciliation remains separate.
 
 
 ## Repository maintenance — 2026-11-30 (no manuscript, result or licence changes)
