@@ -12,6 +12,15 @@ Install the Python dependency with:
 python -m pip install mpmath
 ```
 
+## Exact-rational certificate and regression tests
+
+```bash
+python n9_rational_certificate.py
+python test_n9_rational_certificate.py
+```
+
+The standalone certificate uses Python Fraction arithmetic. The tests cover normal precision/level configurations, corrupted and nonfinite outputs, exact root brackets, moments and outward rounding. N9's numerical acceptance budget is a policy threshold, not a rounding-error theorem.
+
 ## Run the numerical suite
 
 From the repository root:
@@ -61,4 +70,4 @@ pi is not imported or referenced by `pi_g_construction.py`. The verification
 module uses classical pi only after construction for a labelled diagnostic
 comparison and for library-level consistency checks.
 
-The suite is numerical corroboration, not a proof of equality.
+The first eight checks are numerical corroboration. N9 uses exact rational certification of the ideal finite approximant and stored binary value, including independent Machin bounds. Its decimal summary metrics are display approximations; detailed interval endpoints are rounded outward. Neither finite approximation equals pi. A complete release manifest must cover the added certificate and tests.
