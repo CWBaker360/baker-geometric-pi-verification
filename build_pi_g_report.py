@@ -201,7 +201,7 @@ def make_tex(manifest: dict, results: list[dict[str, str]]) -> str:
 
 \title{{Cross-Domain Numerical Consistency Checks\\for Baker's Geometric Constant $\pig$}}
 \author{{Wayne Baker}}
-\date{{December 3, 2026\\Corrective computational appendix, Version 2.3.0 (candidate)}}
+\date{{December 3, 2026\\Corrective computational appendix, Version 2.3.0}}
 
 \begin{{document}}
 \maketitle
