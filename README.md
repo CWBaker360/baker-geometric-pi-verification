@@ -1,9 +1,9 @@
 # Cross-Domain Numerical Consistency Checks for Baker's Geometric Constant pi_g
 
 **Author:** Wayne Baker  
-**Date:** August 27, 2026  
-**Version:** 2.2.0  
-**Status:** Referee-safe computational appendix / reproducibility archive
+**Candidate date:** December 3, 2026  
+**Version:** 2.3.0-rc.1  
+**Status:** Corrective release candidate; not published
 
 This repository contains the paper, algebraic construction module, verification
 suite, numerical ledgers, and report builder for:
@@ -65,9 +65,9 @@ After pi_g is fixed, nine declared checks are evaluated:
 - Gamma at one half
 - Euler's identity
 - Euler's reflection formula at three rational arguments
-- Richardson-tableau a priori enclosure using Taylor remainders, fixed data-independent weights, and propagated cubic-root bracket width
+- Richardson-tableau exact-rational enclosure using cubic endpoint intervals, polygon scaling, exact signed weights, Taylor remainders and stored binary output certification
 
-All nine checks pass at 120-decimal-digit working precision.
+All nine checks pass at 120-decimal-digit working precision. The first eight are numerical corroboration; N9 is an exact-rational certificate.
 
 ## Claim boundary
 
@@ -108,6 +108,9 @@ and canonical output log embedded in the LaTeX report, and compiles the PDF.
 ├── PACKAGE_MANIFEST.json
 ├── SHA256SUMS.txt
 ├── .gitignore
+├── n9_rational_certificate.py
+├── test_n9_rational_certificate.py
+├── package_corrective_candidate.py
 ├── pi_g_construction.py
 ├── verify_pi_g_identities.py
 ├── build_pi_g_report.py
