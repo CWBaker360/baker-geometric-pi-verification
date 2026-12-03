@@ -312,81 +312,60 @@ def check_reflection_formula(pi_g: mp.mpf) -> CheckResult:
 
 
 def check_richardson_enclosure(construction: PiGConstructionResult) -> CheckResult:
-    """A priori enclosure for the N-series Richardson diagonal (closes the
-    'internal last-diagonal delta is a diagnostic, not a bound' gap).
+    """Exact-rational N9 audit of the stored binary value and ideal tableau.
 
-    For N = 6*3^j, the exact identity Q_N := N*sin(pi/N) satisfies
-
-        Q_N = S_s(N) + T_s(N),
-
-    where S_s(N) = sum_{k=0}^{s} (-1)^k pi^(2k+1)/(2k+1)! * N^(-2k) is the
-    exact degree-s polynomial in N^(-2) coming from the classical sine
-    Taylor series (a closed-form analytic fact, not a numerical fit), and
-    T_s(N) is the Taylor remainder. Since pi/N <= pi/6 < 1 and the Taylor
-    terms of sin are alternating with strictly decreasing magnitude on this
-    range, the alternating-series remainder theorem gives the explicit,
-    unconditional bound
-
-        |T_s(N)| <= pi^(2s+3) / (2s+3)! / N^(2s+2).
-
-    richardson_n_series is a fixed linear combination of its n inputs, with
-    weights depending only on n, not on the data; those weights are
-    recovered exactly via richardson_tableau_weights. With s = n - 2, the
-    degree-s polynomial part S_s is annihilated exactly by an n-node
-    tableau (verified separately: feeding S_s through the tableau
-    reproduces pi to working-precision round-off, no remainder-bound
-    slack). The only surviving contributions to |diagonal(Q) - pi| are then:
-
-      (a) the weighted Taylor remainders  sum_i |w_i| * |T_s(N_i)|,
-      (b) the weighted propagated cubic-root bracket widths, since each
-          constructed value differs from the true Q_{N_i} by at most the
-          certified bracket width, and
-      (c) a fixed working-precision round-off allowance.
-
-    This bound never consults the numerical value of pi_g: it uses only
-    the closed-form sine Taylor remainder theorem and the data-independent
-    tableau weights.
+    The ideal tableau is enclosed by monotone cubic endpoint propagation.
+    Its analytic truncation bound uses exact interpolation weights and
+    an upper rational bound for pi. The actual stored binary number is
+    compared with the ideal interval, covering all numerical errors,
+    including rounding, without a heuristic reserve.
     """
+    from fractions import Fraction as Q
+    from n9_rational_certificate import certificate, weights, outward
 
     n = construction.level_count
-    s = n - 2
-    if s < 1:
-        raise ValueError("level_count must be at least 3 for this enclosure")
-
-    with mp.workdps(construction.work_dps):
-        weights = richardson_tableau_weights(n, construction.work_dps)
-
-        def remainder_bound(level: int) -> mp.mpf:
-            n_sides = mp.mpf(6) * mp.power(3, level)
-            return mp.power(mp.pi, 2 * s + 3) / mp.factorial(2 * s + 3) / mp.power(
-                n_sides, 2 * s + 2
-            )
-
-        bracket_width = construction.maximum_root_bracket_width
-        roundoff = mp.power(10, -(construction.work_dps - 15))
-
-        enclosure = roundoff
-        for level in range(n):
-            enclosure += abs(weights[level]) * (remainder_bound(level) + bracket_width)
-
-    residual = abs(construction.value - mp.pi)
-
+    bits = max(440, 4 * construction.work_dps + 4 * n)
+    (a, b), (p, q), (ideal_lo, ideal_hi) = certificate(n, bits)
+    # mpmath finite binary representation: (-1)**sign * mantissa * 2**exponent.
+    if not mp.isfinite(construction.value):
+        raise ArithmeticError("Nonfinite construction output")
+    sign, mantissa, exponent, _ = construction.value._mpf_
+    actual = Q((-1 if sign else 1) * int(mantissa)) * Q(2)**int(exponent)
+    numerical = max(abs(actual-a), abs(actual-b))
+    # n nodes cancel powers 1 through n-1 in N**(-2).
+    truncation = sum(
+        abs(w) * q**(2*n+1) / math.factorial(2*n+1) / (6*3**j)**(2*n)
+        for j, w in enumerate(weights(n))
+    )
+    enclosure = truncation + numerical
+    residual_lo, residual_hi = p-actual, q-actual
+    residual_upper = max(abs(residual_lo), abs(residual_hi))
+    passed = residual_upper <= enclosure
+    # Default regression is independent of the conservative Taylor bound.
+    if n == 11 and construction.work_dps >= 120:
+        passed = passed and Q(2624, 10**84) < residual_lo <= residual_hi < Q(2625, 10**84)
+        passed = passed and Q(2624, 10**84) < ideal_lo <= ideal_hi < Q(2625, 10**84)
+    places = max(100, construction.work_dps)
+    # Decimal fields in CheckResult are display-only; exact decisions above.
+    def display(x):
+        return mp.mpf(x.numerator) / mp.mpf(x.denominator)
     return CheckResult(
         identifier="N9",
-        name="Richardson tableau a priori enclosure",
+        name="Richardson tableau exact-rational enclosure",
         domain="Asymptotic analysis / numerical linear algebra",
-        method=(
-            "closed-form sine Taylor remainder bound combined with the "
-            "tableau's fixed data-independent linear weights and the "
-            "propagated cubic-root bracket width"
-        ),
-        observed_metric_name="abs(pi_g - pi) [reported for comparison; not used to derive the bound]",
-        observed_metric=residual,
-        acceptance_bound=enclosure,
-        passed=residual <= enclosure,
+        method="exact rational cubic intervals, signed weights, Taylor bound and Machin comparison",
+        observed_metric_name="upper bound on absolute stored-value residual (display approximation)",
+        observed_metric=display(residual_upper),
+        acceptance_bound=display(enclosure),
+        passed=passed,
         details=(
-            f"s={s} (degree of exactly-cancelled polynomial part); "
-            f"a priori enclosure={sci(enclosure)}"
+            f"grid_bits={bits}; cancelled degrees=1..{n-1}; "
+            f"ideal signed residual=[{outward(ideal_lo, places)}, {outward(ideal_hi, places, True)}]; "
+            f"stored signed residual=[{outward(residual_lo, places)}, {outward(residual_hi, places, True)}]; "
+            f"numerical error upper={outward(numerical, places, True)}; "
+            f"Taylor error upper={outward(truncation, places, True)}; "
+            f"total error upper={outward(enclosure, places, True)}; "
+            "PASS computed with exact rationals; decimal endpoints rounded outward"
         ),
     )
 
