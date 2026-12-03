@@ -1,23 +1,23 @@
 {
   "package": "baker-geometric-pi-verification",
-  "version": "2.2.0",
-  "release_date": "2026-08-27",
-  "author": "Wayne Baker",
+  "version": "2.3.0-rc.1",
+  "status": "candidate, not published",
   "repository": "https://github.com/CWBaker360/baker-geometric-pi-verification",
   "licenses": {
     "code": "MIT",
     "paper_and_documentation": "CC-BY-4.0"
   },
-  "verification": {
-    "working_precision_decimal_digits": 120,
-    "declared_checks": 9,
-    "expected_verdict": "PI_G_CROSS_DOMAIN_CONSISTENCY_CHECKS_PASS"
-  },
+  "base_commit": "a7ae4916da94ac148176cc1fa4210570e0c57cf3",
   "notes": [
-    "PACKAGE_MANIFEST.json does not hash itself.",
-    "SHA256SUMS.txt is generated after PACKAGE_MANIFEST.json and is not listed in the manifest."
+    "Tracked working-tree bytes only; manifest excludes itself and SHA256SUMS.txt.",
+    "SHA256SUMS.txt excludes itself. PDF rendering and dependency review remain separate."
   ],
   "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 151,
+      "sha256": "1488890be54b5db604c527e25005a444ceefcf3b8165026d7098adf46e2aa941"
+    },
     {
       "path": ".gitignore",
       "bytes": 301,
@@ -25,13 +25,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 1131,
-      "sha256": "a1d6c5859aa158868fed6115166c8f81b95a880c2c1e23d0e8ebc5ed09ba5386"
+      "bytes": 2796,
+      "sha256": "7f2ac5408322399e556d3ebae0a2b71042c224349f2be6b0e7668fc9771a0dd0"
     },
     {
       "path": "CITATION.cff",
-      "bytes": 1039,
-      "sha256": "5260937430a7a900bb13245edc60ef1d31fe55d2788c53d715c3d6568126c66f"
+      "bytes": 1204,
+      "sha256": "9fc6641754b78c2d6b4494439e3072536b99e417b8c9d7397ef4a816a08143f3"
     },
     {
       "path": "LICENSE_CODE",
@@ -50,13 +50,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 3471,
-      "sha256": "153aa4ef4e1f9f14bc132c783649f654646d9f03500f1162efb3fa1e546887dd"
+      "bytes": 5412,
+      "sha256": "1ca5ae0066570032c4ef67694bed0a6c0fc54cdb0c9e891b39aa947fd90a37ca"
     },
     {
       "path": "REPRODUCIBILITY.md",
-      "bytes": 1389,
-      "sha256": "fcf5a83a0d2de9db366825938fcaf3ad4bfd1b7eea594d042cd82e4dedd49aa6"
+      "bytes": 2150,
+      "sha256": "a5ea7d4484e44bb953504fee805f2dc1b2cadb073f608bac55e02551fbc6d2e6"
     },
     {
       "path": "REQUIREMENTS.txt",
@@ -64,9 +64,19 @@
       "sha256": "3906df431e9e12a18956bee08588f83b226980729532fbba45f12f1598a65eb2"
     },
     {
+      "path": "SHA256SUMS_historical_pre-2026-11-30.txt",
+      "bytes": 2312,
+      "sha256": "e5d6b656daa399b9772f2ef88f6ac679f8bdac4aa8f3587edeb1a3ae6029ba17"
+    },
+    {
       "path": "build_pi_g_report.py",
-      "bytes": 18316,
-      "sha256": "fdfc646eb8b4faa40f0333bbfe87c8cbbee41b9e807dea0f4f70a5bfd951b333"
+      "bytes": 22725,
+      "sha256": "fdba5e5ff75b4336c9fe4da464f26b7c57e24347d8c3bc79edf5297daca95e35"
+    },
+    {
+      "path": "docs/R8_CR_01_checkpoint.md",
+      "bytes": 2993,
+      "sha256": "9aec575459ef9bad3d1b3602f280ad7cab4d110a5c62eadbd911e350781e8500"
     },
     {
       "path": "docs/abstract.md",
@@ -75,8 +85,8 @@
     },
     {
       "path": "docs/claim_boundary.md",
-      "bytes": 526,
-      "sha256": "5f8dc208896a09a6dacfa14c95bae1d510c76e5e5fe6f8e1de73b069434d4fad"
+      "bytes": 1137,
+      "sha256": "fd940f308677918f2edf0873598bcec4246cf04f25bb73a8e3c1b583624a18d9"
     },
     {
       "path": "docs/github_upload_checklist.md",
@@ -89,44 +99,54 @@
       "sha256": "9094469ccdf7868e539806efa9b4a4693a51fe70080d6655999f00c409629912"
     },
     {
+      "path": "n9_rational_certificate.py",
+      "bytes": 3209,
+      "sha256": "0bc515c094035cb869dc899f899238dd88b170757da3345b69be39c0980aaa0a"
+    },
+    {
       "path": "output/README.md",
-      "bytes": 260,
-      "sha256": "4c2a5b785aa310a0b05e0cdf2da03e48cde3257ccf298788a7401d796c389e22"
+      "bytes": 300,
+      "sha256": "aafe9ba9ab2b49e2d5e0b0794177746f2b9eff0c04613f9d68e9553c27ecaaf2"
     },
     {
       "path": "output/pi_g_verification_manifest.json",
-      "bytes": 6250,
-      "sha256": "d949a3b9b9b91097d8c2f2c0b64f2da0b2f4c21f2293b505889aad956855a55d"
+      "bytes": 7450,
+      "sha256": "bad4c3f076d127d127728b6d3f20aa3a55de18a57da2607e3659b6e14c221fe9"
     },
     {
       "path": "output/pi_g_verification_output.txt",
-      "bytes": 3629,
-      "sha256": "e1ef6c81cf490b398fd24726d180f26c6a12d57858e2d47500006b551e0a0ffc"
+      "bytes": 4761,
+      "sha256": "1f95e159c9b36d5d21dfc756d13873bcc5544371cba4429f11b35f0c32394d20"
     },
     {
       "path": "output/pi_g_verification_results.csv",
-      "bytes": 2596,
-      "sha256": "450fd97f9100a30f4d793cfb4a3874a7c170ea4e5539778f2313c6a64641c616"
+      "bytes": 3682,
+      "sha256": "63ff9efb93bab0699cbc2802fc747b58dd67b8017f51651ef01e6fcad46e5ee5"
     },
     {
       "path": "output/pi_g_verification_summary.txt",
-      "bytes": 485,
-      "sha256": "135e102b2c7348c0c26ea8fea88c43f79bc938ee3afcffdb4797151145619f7a"
+      "bytes": 495,
+      "sha256": "b030d81b74a8b1e458018d59d8c65cb5ca8e00ec47ec9e8d1393eb941c87d10b"
+    },
+    {
+      "path": "package_corrective_candidate.py",
+      "bytes": 3984,
+      "sha256": "c78475f35217945d052d7e1afd0f7377081acad6168bee7d228f5018cd5f83b8"
     },
     {
       "path": "paper/README.md",
-      "bytes": 329,
-      "sha256": "7791b5f99ff03c1e9ee2bd70358248ec2ac14a18208790c13b3833513ecc6534"
+      "bytes": 398,
+      "sha256": "d5147feb9c5bd5a27e05d2a698991de01950499647985534fc5fa54e6d24549c"
     },
     {
       "path": "paper/pi_g_verification_report.pdf",
-      "bytes": 461797,
-      "sha256": "9191131f729f099251a7b1ca45df416dc0407b062baceb0e48d2e871f8f5ed02"
+      "bytes": 632684,
+      "sha256": "a9cab50b62eac032f4849838f5e3d2d1b0504c11b608dd7e9ff94ad90535ddd2"
     },
     {
       "path": "paper/pi_g_verification_report.tex",
-      "bytes": 47432,
-      "sha256": "71bb1f2fb23faab6b5efca85e6561f02667355f123479349ddc1a4c6598167bd"
+      "bytes": 59957,
+      "sha256": "9a50756984fc593c9c9966c817f6a54391c13a6f63c563fd538184adb98ca989"
     },
     {
       "path": "pi_g_construction.py",
@@ -139,9 +159,14 @@
       "sha256": "d5a32a85498e3614bff84a797e54c07fa548d2cf373b8aa32e64ee9d02919b44"
     },
     {
+      "path": "test_n9_rational_certificate.py",
+      "bytes": 2526,
+      "sha256": "3931d3cc1d3a21895c9366f94886c4ed702f716d170aa86eec3c13e76c882605"
+    },
+    {
       "path": "verify_pi_g_identities.py",
-      "bytes": 21826,
-      "sha256": "d5b6e2b7a642135718dbe03a5051a0e711b169bcb0084b191104385bc09224f1"
+      "bytes": 21932,
+      "sha256": "30520558cddf7caf79cb8da65a22ce594dc4c56325b7621bfc1d4944eee68f10"
     }
   ]
 }

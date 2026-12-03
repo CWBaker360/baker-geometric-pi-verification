@@ -10,9 +10,9 @@
   "maximum_root_bracket_width": "9.963196694712115144944567522777843452094e-101",
   "maximum_root_polynomial_residual": "1.407350051362974937322779184560154283478e-100",
   "software": {
-    "python": "3.13.5",
+    "python": "3.14.2",
     "mpmath": "1.3.0",
-    "platform": "Linux-6.18.35-x86_64-with-glibc2.41"
+    "platform": "Windows-11-10.0.26300-SP0"
   },
   "checks": [
     {
@@ -105,14 +105,14 @@
     },
     {
       "identifier": "N9",
-      "name": "Richardson tableau a priori enclosure",
+      "name": "Richardson tableau exact-rational enclosure",
       "domain": "Asymptotic analysis / numerical linear algebra",
-      "method": "closed-form sine Taylor remainder bound combined with the tableau's fixed data-independent linear weights and the propagated cubic-root bracket width",
-      "observed_metric_name": "abs(pi_g - pi) [reported for comparison; not used to derive the bound]",
+      "method": "exact rational cubic intervals, signed weights, Taylor bound and Machin comparison",
+      "observed_metric_name": "upper bound on absolute stored-value residual (display approximation)",
       "passed": true,
-      "details": "s=9 (degree of exactly-cancelled polynomial part); a priori enclosure=1.24578953357138055e-77",
+      "details": "grid_bits=524; cancelled degrees=1..10; ideal signed residual=[0.000000000000000000000000000000000000000000000000000000000000000000000000000000002624604694196065178431318040791304187428, 0.000000000000000000000000000000000000000000000000000000000000000000000000000000002624604694196065178431318040791304187429]; stored signed residual=[0.000000000000000000000000000000000000000000000000000000000000000000000000000000002624604694196050533234281235447495468802, 0.000000000000000000000000000000000000000000000000000000000000000000000000000000002624604694196050533234281235447495468803]; numerical error upper=0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014645197036805343808718626; numerical acceptance budget=0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000; Taylor error upper=0.000000000000000000000000000000000000000000000000000000000000000000000000000000003374903894074840074622934277711816197689; total error upper=0.000000000000000000000000000000000000000000000000000000000000000000000000000000003374903894074854719819971083055624916314; PASS computed with exact rationals; decimal endpoints rounded outward",
       "observed_metric": "2.624604694196050533234281235447495468803e-81",
-      "acceptance_bound": "1.24578953357138055219149828817270338655e-77"
+      "acceptance_bound": "3.374903894074854719819971083055624916314e-81"
     }
   ],
   "all_checks_pass": true,
@@ -120,9 +120,9 @@
   "claim_boundary": "Cross-domain numerical consistency checks only. The suite does not prove pi_g=pi. Special-function checks are not asserted to be implementation-independent.",
   "sha256": {
     "pi_g_construction.py": "cc9c6c1991297d6f2aa9cfcd849fd5643120eb2b2ab308ae709674b5071a7c6f",
-    "verify_pi_g_identities.py": "d5b6e2b7a642135718dbe03a5051a0e711b169bcb0084b191104385bc09224f1",
-    "pi_g_verification_results.csv": "450fd97f9100a30f4d793cfb4a3874a7c170ea4e5539778f2313c6a64641c616",
-    "pi_g_verification_output.txt": "e1ef6c81cf490b398fd24726d180f26c6a12d57858e2d47500006b551e0a0ffc",
-    "pi_g_verification_summary.txt": "135e102b2c7348c0c26ea8fea88c43f79bc938ee3afcffdb4797151145619f7a"
+    "verify_pi_g_identities.py": "30520558cddf7caf79cb8da65a22ce594dc4c56325b7621bfc1d4944eee68f10",
+    "pi_g_verification_results.csv": "63ff9efb93bab0699cbc2802fc747b58dd67b8017f51651ef01e6fcad46e5ee5",
+    "pi_g_verification_output.txt": "1f95e159c9b36d5d21dfc756d13873bcc5544371cba4429f11b35f0c32394d20",
+    "pi_g_verification_summary.txt": "b030d81b74a8b1e458018d59d8c65cb5ca8e00ec47ec9e8d1393eb941c87d10b"
   }
 }
