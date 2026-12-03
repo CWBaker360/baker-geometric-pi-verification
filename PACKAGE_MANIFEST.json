@@ -1,13 +1,15 @@
 {
   "package": "baker-geometric-pi-verification",
-  "version": "2.3.0-rc.1",
-  "status": "candidate, not published",
+  "version": "2.3.0",
+  "status": "corrective release artifact",
   "repository": "https://github.com/CWBaker360/baker-geometric-pi-verification",
   "licenses": {
     "code": "MIT",
     "paper_and_documentation": "CC-BY-4.0"
   },
-  "base_commit": "047517db635bc64557e4c157b5b49eeeeceed927",
+  "reviewed_candidate_commit": "2279b065c81c7e533596789f2648191f802b244e",
+  "reviewed_candidate_sha256": "02e9764423fb03b2ac9dd1030f05d4a4f751ca1ef5e5e97dee7e03096188f7ff",
+  "base_commit": "4080f36afc7e65b14245d46deb919f5015fbb52e",
   "notes": [
     "Tracked working-tree bytes only; base_commit is the pre-packaging parent, not the subsequent artifact commit. Manifest excludes itself and SHA256SUMS.txt.",
     "SHA256SUMS.txt excludes itself. PDF rendering and dependency review remain separate."
@@ -25,13 +27,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 2796,
-      "sha256": "7f2ac5408322399e556d3ebae0a2b71042c224349f2be6b0e7668fc9771a0dd0"
+      "bytes": 2955,
+      "sha256": "ab43894f7b8ad6697d41916e186df3e957671fe323b3b4c2dceb294fdfd557e0"
     },
     {
       "path": "CITATION.cff",
-      "bytes": 1204,
-      "sha256": "9fc6641754b78c2d6b4494439e3072536b99e417b8c9d7397ef4a816a08143f3"
+      "bytes": 1202,
+      "sha256": "fc2aba7a69a9bef610dea1f27834589805aec5a6653f64df9952f26bccb74bcc"
     },
     {
       "path": "LICENSE_CODE",
@@ -50,8 +52,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5412,
-      "sha256": "1ca5ae0066570032c4ef67694bed0a6c0fc54cdb0c9e891b39aa947fd90a37ca"
+      "bytes": 5455,
+      "sha256": "484866c8c50c244a93ff346e9fb57e6ac5c9b586a9ad16390ad63edac120e62e"
     },
     {
       "path": "REPRODUCIBILITY.md",
@@ -70,8 +72,8 @@
     },
     {
       "path": "build_pi_g_report.py",
-      "bytes": 23572,
-      "sha256": "9b479eb18694b58f0904192445725e3c8d8861af883cefe2772d784c1388aad6"
+      "bytes": 23560,
+      "sha256": "69f1fbf28d1047d94a3ddfbda160afb88d12fb6a5dab2f9b7c3dfd2b34cdcd6a"
     },
     {
       "path": "docs/R8_CR_01_checkpoint.md",
@@ -89,9 +91,14 @@
       "sha256": "fd940f308677918f2edf0873598bcec4246cf04f25bb73a8e3c1b583624a18d9"
     },
     {
+      "path": "docs/erratum_v2.2.0.md",
+      "bytes": 1859,
+      "sha256": "7bef2ef4a4195596db6eeb71208616213433617f2102d4e546a8f8f55061306f"
+    },
+    {
       "path": "docs/github_upload_checklist.md",
-      "bytes": 640,
-      "sha256": "3f824f445c33a839a00029546e56c0ae3c61d3ee49b6f8e80eb2fd3e0c2df264"
+      "bytes": 1008,
+      "sha256": "713b7f52b3dec948cfb32416a554059debf38709f767ba78628fb19b02ba6bee"
     },
     {
       "path": "docs/repository_description.md",
@@ -105,8 +112,8 @@
     },
     {
       "path": "output/README.md",
-      "bytes": 300,
-      "sha256": "aafe9ba9ab2b49e2d5e0b0794177746f2b9eff0c04613f9d68e9553c27ecaaf2"
+      "bytes": 279,
+      "sha256": "2f223d935386c454e49e75b8268dd621043668c69cb6b5abf8a58674589e3349"
     },
     {
       "path": "output/pi_g_verification_manifest.json",
@@ -130,23 +137,23 @@
     },
     {
       "path": "package_corrective_candidate.py",
-      "bytes": 4061,
-      "sha256": "b04d8b6efb8f86c52efa5f8935d3326788fdfa0cdf1a54674fee54eaf5779829"
+      "bytes": 4256,
+      "sha256": "3876b2066f6d51a7614e7d402d765b155aa8e9902a2cfe20a8bbaeda1725e25f"
     },
     {
       "path": "paper/README.md",
-      "bytes": 398,
-      "sha256": "d5147feb9c5bd5a27e05d2a698991de01950499647985534fc5fa54e6d24549c"
+      "bytes": 374,
+      "sha256": "f28240dd19aeb3b9b86480bea9e4fb06a02e0466781393cc1eaa6adbf4a0b788"
     },
     {
       "path": "paper/pi_g_verification_report.pdf",
-      "bytes": 639789,
-      "sha256": "273c808d9552c0a5271222f6888e99241709a86e38662ca7efd59a1944e77628"
+      "bytes": 639447,
+      "sha256": "f3bd0702f03aadd034a2e979bafa036104d4c9815659d42a29f084a7c6ed00b1"
     },
     {
       "path": "paper/pi_g_verification_report.tex",
-      "bytes": 62505,
-      "sha256": "c96d0e37c916ec5bcf7bf3bbfd73b330fca0b568992857ca570c531dc8f174f4"
+      "bytes": 62493,
+      "sha256": "ca3ec5bc1517a8ef4a0be611fe6050cbeedca42e19ff55a42c51e833b67cdd15"
     },
     {
       "path": "pi_g_construction.py",
