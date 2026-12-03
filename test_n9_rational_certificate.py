@@ -31,6 +31,38 @@ class N9Regression(unittest.TestCase):
                         with self.assertRaises(ArithmeticError):
                             check_richardson_enclosure(replace(c, value=value))
 
+    def test_budget_boundary(self):
+        for d in (80, 120):
+            with mp.workdps(d):
+                c = compute_pi_g(level_count=11, work_dps=d)
+                tau = mp.mpf(10)**(-(d-30))
+                for sign in (-1, 1):
+                    for factor, expected in (("0.999", True), ("1.001", False)):
+                        wrong = replace(c, value=c.value + sign*mp.mpf(factor)*tau)
+                        with self.subTest(dps=d, sign=sign, factor=factor):
+                            self.assertEqual(check_richardson_enclosure(wrong).passed, expected)
+
+    def test_ideal_containment_rejects(self):
+        from unittest.mock import patch
+        with mp.workdps(120):
+            c = compute_pi_g(level_count=11, work_dps=120)
+            (a,b),(p,q),_ = certificate(11, 524)
+            # A deliberately shifted reference makes the independent ideal
+            # containment fail without altering the numerical budget check.
+            shift = Q(1, 10**79)
+            with patch("n9_rational_certificate.certificate",
+                       return_value=((a,b),(p+shift,q+shift),(p+shift-b,q+shift-a))):
+                self.assertFalse(check_richardson_enclosure(c).passed)
+
+    def test_default_residual_window(self):
+        with mp.workdps(120):
+            c = compute_pi_g(level_count=11, work_dps=120)
+            (a,b),(p,q),(lo,hi) = certificate(11,524)
+            sign, mantissa, exponent, _ = c.value._mpf_
+            actual = Q((-1)**sign * int(mantissa)) * Q(2)**int(exponent)
+            for lower, upper in ((lo,hi),(p-actual,q-actual)):
+                self.assertTrue(Q(2624,10**84) < lower <= upper < Q(2625,10**84))
+
     def test_exact_root_brackets(self):
         for c in (Q(1,2), Q(1,3), Q(1,1000)):
             lo, hi = root_bracket(c, 80)
