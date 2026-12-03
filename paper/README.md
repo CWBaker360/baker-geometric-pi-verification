@@ -1,6 +1,6 @@
 # Paper
 
-This directory contains the Version 2.3.0 corrective candidate report pair (after local rebuild):
+This directory contains the Version 2.3.0 corrective release report pair:
 
 ```text
 pi_g_verification_report.tex
