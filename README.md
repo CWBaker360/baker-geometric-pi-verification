@@ -1,26 +1,26 @@
 # Cross-Domain Numerical Consistency Checks for Baker's Geometric Constant pi_g
 
 **Author:** Wayne Baker  
-**Candidate date:** December 3, 2026  
-**Version:** 2.3.0-rc.1  
-**Status:** Corrective release candidate; not published
+**Report date:** December 3, 2026  
+**Version:** 2.3.0  
+**Status:** Corrective release
 
 This repository contains the paper, algebraic construction module, verification
 suite, numerical ledgers, and report builder for:
 
 > **Cross-Domain Numerical Consistency Checks for Baker's Geometric Constant pi_g**
 
-## v2.3.0 corrective branch — candidate, not released
+## v2.3.0 corrective release
 
 The December 2, 2026 independent review reproduced all nine v2.2.0 numerical checks but identified an unsupported N9 numerical enclosure: a maximum chord-root bracket width was used without cumulative propagation or polygon scaling, and a heuristic floating-point reserve was included. Numerical reproducibility is not proof of that enclosure.
 
 The corrective branch adds `n9_rational_certificate.py` and replaces the N9 acceptance calculation with exact rational endpoint propagation, exact signed interpolation weights, a Taylor truncation bound and an independent Machin comparison of the stored binary output. Run the standalone certificate and then the full suite. The first eight checks remain numerical corroboration, not fully certified interval implementations. Numeric summary fields are display approximations; the N9 details contain outward-rounded certificate endpoints.
 
-The original v2.2.0 report, archived outputs and Zenodo deposit are historical evidence, not corrected v2.3.0 deliverables. Rebuild and review all documentation and output artifacts before release. Independent archive authentication, regression testing, dependency audit, full manifests and author acceptance remain open.
+The original v2.2.0 report, archived outputs and Zenodo deposit remain historical evidence. The mathematical correction was independently accepted at checkpoint `2279b065c81c7e533596789f2648191f802b244e` on December 3, 2026. See [the erratum and review record](docs/erratum_v2.2.0.md). Final release packaging is distinct from the reviewed candidate. Downstream citation reconciliation is a separate task.
 
 ## Zenodo publication
 
-DOI: [10.5281/zenodo.22128084](https://doi.org/10.5281/zenodo.22128084)
+Historical v2.2.0 DOI: [10.5281/zenodo.22128084](https://doi.org/10.5281/zenodo.22128084)
 
 The Zenodo deposit identifies the version 2.2.0 numerical-consistency report. This repository supplies the source, independent construction and verification modules, output ledgers, and report builder. The numerical suite supplies corroborative checks; it is not a standalone proof of equality of the constructed constant with classical pi.
 
@@ -90,7 +90,7 @@ python verify_pi_g_identities.py --output-dir output
 python build_pi_g_report.py --compile
 ```
 
-The builder reruns the verification suite, synchronizes the two Python listings
+The builder reruns the verification suite, synchronizes the four Python listings
 and canonical output log embedded in the LaTeX report, and compiles the PDF.
 
 ## Repository structure
