@@ -34,10 +34,14 @@ def main():
     n9 = next(c for c in m["checks"] if c["identifier"] == "N9")
     if not n9["passed"] or "exact-rational" not in n9["name"]:
         raise RuntimeError("Stale N9 output")
-    tex = data["paper/pi_g_verification_report.tex"].decode("utf-8")
+    # Match Path.read_text() universal-newline semantics in the report builder.
+    # Raw bytes are still used for every SHA-256 and ZIP entry.
+    def normalized_text(raw):
+        return raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    tex = normalized_text(data["paper/pi_g_verification_report.tex"])
     for name in ("pi_g_construction.py", "verify_pi_g_identities.py", "n9_rational_certificate.py",
                  "test_n9_rational_certificate.py", "output/pi_g_verification_output.txt"):
-        if data[name].decode("utf-8").rstrip("\n") not in tex:
+        if normalized_text(data[name]).rstrip("\n") not in tex:
             raise RuntimeError("Embedded listing mismatch: " + name)
     if "Version 2.3.0" not in tex or not data["paper/pi_g_verification_report.pdf"].startswith(b"%PDF-"):
         raise RuntimeError("Missing candidate report")
