@@ -117,6 +117,14 @@ def make_tex(manifest: dict, results: list[dict[str, str]]) -> str:
         "pythonstyle",
         r"\texttt{verify\_pi\_g\_identities.py}",
     )
+    certificate_listing = embedded_listing(
+        ROOT / "n9_rational_certificate.py", "pythonstyle",
+        r"\texttt{n9\_rational\_certificate.py}",
+    )
+    regression_listing = embedded_listing(
+        ROOT / "test_n9_rational_certificate.py", "pythonstyle",
+        r"\texttt{test\_n9\_rational\_certificate.py}",
+    )
     output_listing = embedded_listing(
         ROOT / "output" / "pi_g_verification_output.txt",
         "outputstyle",
@@ -193,13 +201,13 @@ def make_tex(manifest: dict, results: list[dict[str, str]]) -> str:
 
 \title{{Cross-Domain Numerical Consistency Checks\\for Baker's Geometric Constant $\pig$}}
 \author{{Wayne Baker}}
-\date{{August 27, 2026\\Referee-safe computational appendix, Version 2.2.0}}
+\date{{December 3, 2026\\Corrective computational appendix, Version 2.3.0 (candidate)}}
 
 \begin{{document}}
 \maketitle
 
 \begin{{abstract}}
-This report documents a synchronized, reproducible numerical verification suite for Baker's algebraically constructed geometric constant $\pig$.  The construction module begins with the exact hexagon seed $c_0=1/2$, selects the required cubic branch by a deterministic sign-changing bracket, forms the polygon sequence $P_L=6\cdot3^L c_L$, and applies the scale-$3$ even-power Richardson table.  The classical constant $\pi$ is not consulted during construction or result selection.  After $\pig$ has been fixed, nine cross-domain checks are performed using direct residuals, explicit truncation enclosures, or two-sided inequalities.  All nine checks pass at {work_dps}-decimal-digit working precision.  These computations are consistency evidence, not a substitute for a proof of $\pig=\pi$.
+This report documents a synchronized, reproducible numerical verification suite for Baker's algebraically constructed geometric constant $\pig$.  The construction module begins with the exact hexagon seed $c_0=1/2$, selects the required cubic branch by a deterministic sign-changing bracket, forms the polygon sequence $P_L=6\cdot3^L c_L$, and applies the scale-$3$ even-power Richardson table.  The classical constant $\pi$ is not consulted during construction or result selection.  After $\pig$ has been fixed, nine cross-domain checks are performed using direct residuals, explicit truncation enclosures, or two-sided inequalities.  All nine checks pass at {work_dps}-decimal-digit working precision.  The first eight checks are numerical corroboration; N9 separately certifies the finite approximant and stored binary output by exact rational arithmetic.
 \end{{abstract}}
 
 \tableofcontents
@@ -213,7 +221,7 @@ The computational claim is deliberately limited:
 The algebraic pipeline produces a fixed high-precision value $\pig$.  That value satisfies nine stated numerical consistency checks within their declared acceptance bounds.
 \end{{quote}}
 
-The suite does \emph{{not}} prove $\pig=\pi$.  Equality must rest on the associated mathematical argument connecting the chord cascade and polygonal limit to the classical analytic constant.  The tests below illustrate consequences of that equality and provide a reproducibility audit of the implementation.
+Here $\pig$ in numerical tables denotes the stored finite approximation, not an exact constant equal to $\pi$. The limiting identity is distinct from the finite computation. The first eight tests are numerical corroboration; only N9 uses the exact rational certification described below.
 
 The phrase ``independent identity verification'' is avoided.  In particular, the \texttt{{mpmath}} implementations of special functions may internally use classical $\pi$.  Those tests are therefore cross-domain library-level consistency checks, not algorithmically independent derivations of $\pi$.
 
@@ -250,7 +258,7 @@ f_c'(u)=12u^2-3<0
 for $0\le u\le c/2\le1/4$.  Thus $f_c$ is strictly decreasing on the bracket, and the sign change contains exactly one root.
 \end{{proof}}
 
-The implementation bisects this certified branch until the bracket is smaller than the prescribed guard scale.  The maximum final bracket width in the present run was
+The floating-point implementation numerically bisects this mathematically selected branch until the bracket is smaller than the prescribed guard scale.  The maximum final bracket width in the present run was
 \[
 \texttt{{{max_bracket}}},
 \]
@@ -422,7 +430,7 @@ W_N<\frac\pi2<W_N\frac{{2N+1}}{{2N}}.
 The test passes only when $\pig/2$ lies inside this interval.
 
 \paragraph{{Robbins-Stirling bounds.}}
-For each tested integer $n$, the suite checks the exact logarithmic factorial sum against Robbins' bounds
+For each tested integer $n$, the suite checks the numerically evaluated logarithmic factorial sum against Robbins' bounds
 \[
 \sqrt{{2\pi n}}\left(\frac ne\right)^n e^{{1/(12n+1)}}
 <n!
@@ -430,6 +438,50 @@ For each tested integer $n$, the suite checks the exact logarithmic factorial su
 \sqrt{{2\pi n}}\left(\frac ne\right)^n e^{{1/(12n)}}.
 \]
 The implementation replaces $\pi$ by the already constructed $\pig$ and verifies inclusion for $n=10,100,1000,10000$.
+
+\subsection{{N9: corrective exact-rational certification}}
+
+Version 2.2.0 used a maximum local chord bracket width directly as a polygon error bound, omitting cumulative propagation and polygon scaling. Its floating-point reserve was not proved. This correction does not invalidate the underlying cubic recurrence or the reproduced numerical consistency results.
+
+Write $g(c)$ for the selected cubic root. Implicit differentiation yields
+\[
+g'(c)=\frac{{1}}{{3-12g(c)^2}},\qquad 0<g'(c)<4/9
+\]
+on $0<c\le1/2$, since $g(c)<c/2\le1/4$. For exact local brackets of width $w_j$ about the root of the approximate input, with exact midpoint selection and no other arithmetic error, the chord error satisfies
+\[
+e_0=0,\qquad e_{{j+1}}\le (4/9)e_j+w_j/2.
+\]
+Thus $e_L\le \frac12\sum_{{j=0}}^{{L-1}}(4/9)^{{L-1-j}}w_j$ and the polygon error is at most $6\cdot3^Le_L$. This recurrence is an analytical model, not a claim that the original floating-point brackets were exact.
+
+The implementation instead propagates exact rational endpoint intervals: if $c_j\in[l_j,h_j]$, monotonicity gives $g(l_j)\le c_{{j+1}}\le g(h_j)$. Exact polynomial signs on a dyadic grid enclose both endpoint roots. Scaling by $N_j=6\cdot3^j$ and taking the minimum and maximum of each signed weighted endpoint product gives an interval $[a,b]$ for the ideal finite approximant $A_{{n-1}}$.
+
+The triple-angle identity and branch uniqueness imply $c_j=\sin(\pi/N_j)$, so $P_j=N_j\sin(\pi/N_j)\to\pi$. For $x_j=N_j^{{-2}}$ the interpolation weights
+\[
+\alpha_j=\prod_{{k\ne j}}\frac{{-x_k}}{{x_j-x_k}}
+\]
+are the Lagrange evaluation weights at zero, equivalent to the Richardson table. They satisfy $\sum_j\alpha_j=1$ and $\sum_j\alpha_jx_j^k=0$ for $1\le k<n$. These moment identities are checked exactly.
+
+Using Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$ and alternating rational partial sums gives $p\le\pi\le q$. The sine Taylor remainder and exact moment cancellation give
+\[
+E_{{\rm Taylor}}=\frac{{q^{{2n+1}}}}{{(2n+1)!}}
+\sum_j\frac{{|\alpha_j|}}{{N_j^{{2n}}}},
+\qquad |\pi-A_{{n-1}}|\le E_{{\rm Taylor}}.
+\]
+The stored binary value $\widehat A$ is converted exactly to a rational via its sign, integer mantissa and binary exponent. Consequently
+\[
+E_{{\rm num}}=\max(|\widehat A-a|,|\widehat A-b|),
+\qquad |\pi-\widehat A|\le E_{{\rm Taylor}}+E_{{\rm num}}.
+\]
+The independent signed residual intervals are $[p-b,q-a]$ for the ideal value and $[p-\widehat A,q-\widehat A]$ for the stored value. All acceptance decisions use exact fractions. N9 additionally requires $E_{{\rm num}}\le10^{{-\max(1,d-30)}}$ at $d$ working decimal digits; this is an accuracy policy, not a theorem about floating-point rounding.
+
+At the default 11 levels and 120 decimal digits, the ideal residual lies between $2.624604694196065178\times10^{{-81}}$ and $2.624604694196065179\times10^{{-81}}$. The stored residual lies between $2.624604694196050533\times10^{{-81}}$ and $2.624604694196050534\times10^{{-81}}$. The total bound is at most $3.374903894074854720\times10^{{-81}}$. These figures describe the tested default run, not arbitrary precision settings. Residual magnitude alone is not a correctly rounded decimal digit count. Numeric table fields are display approximations; the N9 log contains outward-rounded endpoints.
+
+Exact cubic root selection is not a claim of classical compass-and-straightedge constructibility. The first refined chord satisfies the irreducible cubic $8c_1^3-6c_1+1=0$.
+
+\begin{{lstlisting}}[style=outputstyle]
+python n9_rational_certificate.py
+python test_n9_rational_certificate.py
+\end{{lstlisting}}
 
 \section{{Results}}
 
@@ -478,13 +530,13 @@ The report is regenerated with
 python build_pi_g_report.py --compile
 \end{{lstlisting}}
 
-The output manifest records software metadata and SHA-256 hashes for both scripts and the principal numerical ledgers.
+The output manifest records software metadata and SHA-256 hashes for the original construction and verification scripts and principal numerical ledgers. The complete release manifest additionally covers the rational certificate and tests.
 
 \section{{Conclusion}}
 
-The revised suite removes the two central weaknesses of the earlier version.  First, the cubic branch is selected by a proved sign-changing interval rather than a heuristic Newton initial guess.  Second, PASS decisions are based on direct residuals or explicit enclosures, not on the near-tautological comparison of a $\pig$-based expression with the same expression evaluated using classical $\pi$.
+The corrective suite replaces the unsupported v2.2.0 N9 numerical enclosure. The first eight checks remain numerical corroboration, including their heuristic numerical allowances.  First, the cubic branch is selected by a proved sign-changing interval rather than a heuristic Newton initial guess.  Second, PASS decisions are based on direct residuals or explicit enclosures, not on the near-tautological comparison of a $\pig$-based expression with the same expression evaluated using classical $\pi$.
 
-The resulting package is suitable as a computational appendix accompanying a mathematical proof of $\pig=\pi$.  Its correct status is \emph{{empirical and reproducible corroboration}}.
+The resulting package distinguishes reproducible numerical corroboration from the exact rational N9 certificate. Neither the ideal finite entry nor its stored representation is asserted to equal $\pi$.
 
 \begin{{thebibliography}}{{9}}
 \bibitem{{Robbins1955}}
@@ -509,6 +561,12 @@ L. F. Richardson,
 
 \section{{Verification script}}
 {verification_listing}
+
+\section{{Exact rational certificate script}}
+{certificate_listing}
+
+\section{{Regression test script}}
+{regression_listing}
 
 \section{{Full output log}}
 {output_listing}
